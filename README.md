@@ -4,7 +4,7 @@ Prototype for IDBI Innovate 2026, Track 03 — an AI/ML-driven Financial Health
 Card for New-to-Credit (NTC) / New-to-Bank (NTB) MSMEs. It aggregates
 alternate data (GST, UPI, EPFO, Account Aggregator-style signals), computes a
 transparent multidimensional health score, and produces a plain-language
-explanation via the Anthropic Claude API.
+explanation via the Groq API.
 
 See [`docs/architecture.md`](docs/architecture.md) for the full architecture
 diagram and how this prototype maps to a production ULI/OCEN/AA integration.
@@ -28,12 +28,12 @@ source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-Set your Anthropic API key (required only for the LLM explanation endpoint)
+Set your Groq API key (required only for the LLM explanation endpoint)
 and, optionally, the origins allowed to call the API — copy `api/.env.example`
 to `api/.env` and fill in real values, or export them directly:
 
 ```bash
-export ANTHROPIC_API_KEY=sk-ant-...     # Windows PowerShell: $env:ANTHROPIC_API_KEY="sk-ant-..."
+export GROQ_API_KEY=gsk_...     # Windows PowerShell: $env:GROQ_API_KEY="gsk_..."
 export ALLOWED_ORIGINS=http://localhost:5173
 ```
 
@@ -87,7 +87,7 @@ the API (step 3) to be running.
 
 - **Backend** deploys to [Render](https://render.com) via the root
   `Dockerfile` (Docker runtime). See the Dockerfile comments and
-  `api/.env.example` for required environment variables (`ANTHROPIC_API_KEY`,
+  `api/.env.example` for required environment variables (`GROQ_API_KEY`,
   `ALLOWED_ORIGINS`).
 - **Frontend** deploys to [Vercel](https://vercel.com) from the `frontend/`
   directory. Set `VITE_API_BASE_URL` in the Vercel project settings to the

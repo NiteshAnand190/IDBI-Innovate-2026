@@ -94,7 +94,7 @@ export default function MsmeDetail({ detail }) {
           {explanationError && (
             <p className="warning-box">
               {explanationError.status === 500
-                ? "LLM explanation unavailable: the backend has no ANTHROPIC_API_KEY configured."
+                ? "LLM explanation unavailable: the backend has no GROQ_API_KEY configured."
                 : `Could not generate explanation: ${explanationError.message}`}
             </p>
           )}

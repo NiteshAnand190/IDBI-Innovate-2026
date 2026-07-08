@@ -15,7 +15,7 @@ flowchart LR
         Scoring["Scoring Engine\n5 weighted sub-scores\n(scoring_engine/)"]
         ScoredStore[("data/msme_scored.json")]
         API["FastAPI Layer\n(api/)"]
-        LLM["Anthropic Claude API\nplain-language explanation"]
+        LLM["Groq API (Llama 3.3 70B)\nplain-language explanation"]
         Dashboard["React Dashboard (Vite)\n(frontend/) - deployed on Vercel"]
     end
 
@@ -49,7 +49,7 @@ flowchart LR
 |---|---|
 | **Synthetic Data Generator** (`data_generator/`) | Produces 200 realistic MSME profiles spanning strong / developing / fragile / credit-invisible archetypes, standing in for real GST/UPI/EPFO/AA feeds. |
 | **Scoring Engine** (`scoring_engine/`) | Transparent, weighted rule-based model. Computes 5 sub-scores from raw data, combines them into an overall Health Card score and risk band. No black-box ML — every number traces to a documented formula. |
-| **API Layer** (`api/`) | FastAPI service exposing the scored portfolio, per-MSME breakdowns, and an LLM-generated plain-language explanation (Anthropic Claude API). Deployed on Render (Docker runtime). |
+| **API Layer** (`api/`) | FastAPI service exposing the scored portfolio, per-MSME breakdowns, and an LLM-generated plain-language explanation (Groq API, Llama 3.3 70B). Deployed on Render (Docker runtime). |
 | **Dashboard** (`frontend/`) | React (Vite) app for lenders/relationship managers: portfolio list/search, per-MSME radar chart, explanation, and raw data drill-down. Deployed on Vercel, calls the API over HTTP via `VITE_API_BASE_URL`. |
 
 ## Future state: real data integration

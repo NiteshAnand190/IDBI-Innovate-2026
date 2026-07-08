@@ -7,10 +7,10 @@ Endpoints:
   GET  /msmes/{msme_id}/explanation - plain-language LLM explanation of the score
 
 Run: uvicorn api.main:app --reload --port 8000
-Requires: ANTHROPIC_API_KEY environment variable for the explanation endpoint.
+Requires: GROQ_API_KEY environment variable for the explanation endpoint.
 
 Environment variables:
-  ANTHROPIC_API_KEY  - required for the /explanation endpoint. Read from the
+  GROQ_API_KEY       - required for the /explanation endpoint. Read from the
                        environment only - never hardcoded here.
   ALLOWED_ORIGINS    - comma-separated list of origins allowed to call this API
                        (e.g. the deployed Vercel frontend URL). Defaults to the
@@ -25,13 +25,13 @@ import os
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-import anthropic
+from groq import Groq
 
 load_dotenv()  # loads .env for local dev only; a no-op if the file doesn't exist.
 # Never overrides real environment variables already set (e.g. by Render).
 
 SCORED_DATA_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "msme_scored.json")
-EXPLANATION_MODEL = "claude-sonnet-4-6"
+EXPLANATION_MODEL = "llama-3.3-70b-versatile"
 
 ALLOWED_ORIGINS = [
     origin.strip()
@@ -110,14 +110,14 @@ def get_explanation(msme_id: str):
     if msme_id in _explanation_cache:
         return {"msme_id": msme_id, "explanation": _explanation_cache[msme_id]}
 
-    api_key = os.environ.get("ANTHROPIC_API_KEY")
+    api_key = os.environ.get("GROQ_API_KEY")
     if not api_key:
         raise HTTPException(
             status_code=500,
-            detail="ANTHROPIC_API_KEY environment variable is not set on the server.",
+            detail="GROQ_API_KEY environment variable is not set on the server.",
         )
 
-    client = anthropic.Anthropic(api_key=api_key)
+    client = Groq(api_key=api_key)
 
     system_prompt = (
         "You are a credit analyst explaining an MSME Financial Health Card score to a "
@@ -129,14 +129,16 @@ def get_explanation(msme_id: str):
         "invent numbers not given below. Do not use markdown formatting."
     )
 
-    response = client.messages.create(
+    response = client.chat.completions.create(
         model=EXPLANATION_MODEL,
         max_tokens=500,
-        system=system_prompt,
-        messages=[{"role": "user", "content": _build_explanation_prompt(record)}],
+        messages=[
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": _build_explanation_prompt(record)},
+        ],
     )
 
-    explanation = next((b.text for b in response.content if b.type == "text"), "")
+    explanation = response.choices[0].message.content or ""
     _explanation_cache[msme_id] = explanation
 
     return {"msme_id": msme_id, "explanation": explanation}
