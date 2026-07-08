@@ -6,6 +6,14 @@ alternate data (GST, UPI, EPFO, Account Aggregator-style signals), computes a
 transparent multidimensional health score, and produces a plain-language
 explanation via the Groq API.
 
+**Live demo:** [idbi-innovate-2026.vercel.app](https://idbi-innovate-2026.vercel.app/)
+(backend API: [idbi-innovate-2026.onrender.com](https://idbi-innovate-2026.onrender.com))
+
+> The backend is hosted on Render's free tier, which spins down after 15
+> minutes of inactivity — the first request after idle can take ~30-50s to
+> wake up. A keep-alive workflow (`.github/workflows/keep-alive.yml`) pings
+> it every 10 minutes to keep the demo responsive for judges.
+
 See [`docs/architecture.md`](docs/architecture.md) for the full architecture
 diagram and how this prototype maps to a production ULI/OCEN/AA integration.
 
@@ -88,10 +96,13 @@ the API (step 3) to be running.
 - **Backend** deploys to [Render](https://render.com) via the root
   `Dockerfile` (Docker runtime). See the Dockerfile comments and
   `api/.env.example` for required environment variables (`GROQ_API_KEY`,
-  `ALLOWED_ORIGINS`).
+  `ALLOWED_ORIGINS`). Live at `https://idbi-innovate-2026.onrender.com`.
 - **Frontend** deploys to [Vercel](https://vercel.com) from the `frontend/`
-  directory. Set `VITE_API_BASE_URL` in the Vercel project settings to the
-  deployed Render URL.
+  directory. `VITE_API_BASE_URL` is set in the Vercel project settings to
+  the Render URL above. Live at `https://idbi-innovate-2026.vercel.app`.
+- A scheduled GitHub Actions workflow
+  (`.github/workflows/keep-alive.yml`) pings the Render backend every 10
+  minutes so it doesn't spin down between demos.
 
 ## Scoring methodology (summary)
 

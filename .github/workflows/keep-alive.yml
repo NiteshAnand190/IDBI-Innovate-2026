@@ -1,0 +1,24 @@
+# Pings the Render backend every 10 minutes so it doesn't spin down
+# (Render's free tier sleeps a service after ~15 minutes of no traffic,
+# and the first request after that can take 30-50s to wake it back up -
+# not what you want mid-demo in front of judges).
+#
+# Hits GET /msmes only (a plain in-memory read) - never /explanation,
+# which would burn Groq API calls for no reason.
+#
+# Safe to disable once judging is over: Actions tab -> this workflow ->
+# "..." -> Disable workflow. Free for public repos either way.
+
+name: Keep Render backend alive
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping backend
+        run: curl -sf --max-time 60 https://idbi-innovate-2026.onrender.com/msmes > /dev/null
