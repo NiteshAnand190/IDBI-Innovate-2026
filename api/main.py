@@ -60,6 +60,11 @@ def load_data():
     _scored_by_id.update({r["msme_id"]: r for r in records})
 
 
+@app.get("/")
+def root():
+    return {"status": "ok", "service": "msme-financial-health-card-api"}
+
+
 @app.get("/msmes")
 def list_msmes():
     return [
