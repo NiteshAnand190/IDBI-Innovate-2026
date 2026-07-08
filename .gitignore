@@ -1,0 +1,30 @@
+# --- Secrets / environment files (never commit) ---
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+venv/
+.venv/
+*.venv/
+
+# --- Generated data (regenerated deterministically by the seeded scripts) ---
+data/*.json
+data/*.csv
+
+# --- Node / React frontend (added in Part 2) ---
+node_modules/
+dist/
+build/
+.vite/
+
+# --- OS / editor / local tooling ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.claude/

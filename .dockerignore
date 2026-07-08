@@ -1,0 +1,13 @@
+frontend/
+data/
+venv/
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.local
+.env.*.local
+.git/
+.claude/
+docs/
+README.md
